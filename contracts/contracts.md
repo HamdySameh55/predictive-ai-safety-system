@@ -6,21 +6,21 @@ The system follows four main data stages:
 
 ```text
 ESP32
- │
- │ CSI Packet
- ▼
+  │
+  │ CSI Packet
+  ▼
 Gateway
- │
- │ Window
- ▼
+  │
+  │ Window
+  ▼
 Preprocessing / Models
- │
- │ Model Output
- ▼
+  │
+  │ Model Output
+  ▼
 Gateway / Backend
- │
- │ Event
- ▼
+  │
+  │ Event
+  ▼
 Dashboard / Alert System
 ```
 
@@ -69,33 +69,33 @@ The CSI Packet contains raw Wi-Fi Channel State Information (CSI) and metadata c
 
 ```json
 {
- "schema_version": 1,
- "node_id": "rx1",
- "seq": 10234,
- "ts_us": 123456789,
- "rssi": -48,
- "noise_floor": -92,
- "channel": 6,
- "bw": 20,
- "len": 128,
- "csi": [0, 0, 12, -5]
+  "schema_version": 1,
+  "node_id": "rx1",
+  "seq": 10234,
+  "ts_us": 123456789,
+  "rssi": -48,
+  "noise_floor": -92,
+  "channel": 6,
+  "bw": 20,
+  "len": 128,
+  "csi": [0, 0, 12, -5]
 }
 ```
 
 ### Fields
 
-| Field | Type | Description |
+| Field            | Type    | Description                               |
 | ---------------- | ------- | ----------------------------------------- |
-| `schema_version` | integer | Version of the packet schema |
-| `node_id` | string | Unique ID of the ESP32 receiver |
-| `seq` | integer | Sequential packet number |
-| `ts_us` | integer | Timestamp in microseconds |
-| `rssi` | integer | Received Signal Strength Indicator in dBm |
-| `noise_floor` | integer | Estimated noise floor in dBm |
-| `channel` | integer | Wi-Fi channel used for CSI acquisition |
-| `bw` | integer | Channel bandwidth in MHz |
-| `len` | integer | Length of the CSI payload |
-| `csi` | array | Raw CSI values |
+| `schema_version` | integer | Version of the packet schema              |
+| `node_id`        | string  | Unique ID of the ESP32 receiver           |
+| `seq`            | integer | Sequential packet number                  |
+| `ts_us`          | integer | Timestamp in microseconds                 |
+| `rssi`           | integer | Received Signal Strength Indicator in dBm |
+| `noise_floor`    | integer | Estimated noise floor in dBm              |
+| `channel`        | integer | Wi-Fi channel used for CSI acquisition    |
+| `bw`             | integer | Channel bandwidth in MHz                  |
+| `len`            | integer | Length of the CSI payload                 |
+| `csi`            | array   | Raw CSI values                            |
 
 ### Purpose
 
@@ -109,6 +109,8 @@ It is used to:
 * Monitor RSSI and noise floor.
 * Preserve timing information.
 * Provide raw CSI data for preprocessing.
+
+---
 
 ### Acquisition Rate and Timing
 
@@ -264,33 +266,33 @@ A Window represents a fixed-size segment of processed CSI data prepared for mach
 
 ```json
 {
- "schema_version": 1,
- "window_id": 4021,
- "node_id": "rx1",
- "ts_start_us": 123400000,
- "ts_end_us": 128400000,
- "fs_hz": 100,
- "shape": [52, 500],
- "dtype": "float32",
- "preprocess_version": "v1",
- "data_path": "windows/4021.npy"
+  "schema_version": 1,
+  "window_id": 4021,
+  "node_id": "rx1",
+  "ts_start_us": 123400000,
+  "ts_end_us": 128400000,
+  "fs_hz": 100,
+  "shape": [52, 500],
+  "dtype": "float32",
+  "preprocess_version": "v1",
+  "data_path": "windows/4021.npy"
 }
 ```
 
 ### Fields
 
-| Field | Type | Description |
+| Field                | Type    | Description                                |
 | -------------------- | ------- | ------------------------------------------ |
-| `schema_version` | integer | Version of the window schema |
-| `window_id` | integer | Unique identifier for the processed window |
-| `node_id` | string | Source ESP32 receiver ID |
-| `ts_start_us` | integer | Window start timestamp |
-| `ts_end_us` | integer | Window end timestamp |
-| `fs_hz` | integer | Sampling frequency in Hz |
-| `shape` | array | Shape of the processed data |
-| `dtype` | string | Data type of the stored values |
-| `preprocess_version` | string | Version of preprocessing pipeline |
-| `data_path` | string | Path to the `.npy` data file |
+| `schema_version`     | integer | Version of the window schema               |
+| `window_id`          | integer | Unique identifier for the processed window |
+| `node_id`            | string  | Source ESP32 receiver ID                   |
+| `ts_start_us`        | integer | Window start timestamp                     |
+| `ts_end_us`          | integer | Window end timestamp                       |
+| `fs_hz`              | integer | Sampling frequency in Hz                   |
+| `shape`              | array   | Shape of the processed data                |
+| `dtype`              | string  | Data type of the stored values             |
+| `preprocess_version` | string  | Version of preprocessing pipeline          |
+| `data_path`          | string  | Path to the `.npy` data file               |
 
 ### Data Shape
 
@@ -313,19 +315,21 @@ The preprocessing stage can include operations such as:
 
 ```text
 Raw CSI
- ↓
+   ↓
 Cleaning
- ↓
+   ↓
 Filtering
- ↓
+   ↓
 Normalization
- ↓
+   ↓
 Windowing
- ↓
+   ↓
 Feature Tensor
- ↓
+   ↓
 Model
 ```
+
+---
 
 ### Window Layout
 
@@ -417,37 +421,37 @@ The Model Output contains the prediction generated by the machine learning model
 
 ```json
 {
- "schema_version": 1,
- "window_id": 4021,
- "ts_us": 128400000,
- "model_version": "cnn-0.1",
- "activity": "walk",
- "activity_probs": {
- "empty": 0.02,
- "walk": 0.92,
- "stand": 0.02,
- "sit": 0.02,
- "lie": 0.02
- },
- "fall_prob": 0.04,
- "confidence": 0.92,
- "calibrated": false
+  "schema_version": 1,
+  "window_id": 4021,
+  "ts_us": 128400000,
+  "model_version": "cnn-0.1",
+  "activity": "walk",
+  "activity_probs": {
+    "empty": 0.02,
+    "walk": 0.92,
+    "stand": 0.02,
+    "sit": 0.02,
+    "lie": 0.02
+  },
+  "fall_prob": 0.04,
+  "confidence": 0.92,
+  "calibrated": false
 }
 ```
 
 ### Fields
 
-| Field | Type | Description |
+| Field            | Type    | Description                                              |
 | ---------------- | ------- | -------------------------------------------------------- |
-| `schema_version` | integer | Version of the model-output schema |
-| `window_id` | integer | ID of the input CSI window |
-| `ts_us` | integer | Prediction timestamp |
-| `model_version` | string | Version of the ML model |
-| `activity` | string | Predicted activity |
-| `activity_probs` | object | Probability for each supported activity |
-| `fall_prob` | float | Estimated probability of a fall |
-| `confidence` | float | Confidence associated with the prediction |
-| `calibrated` | boolean | Indicates whether the probabilities have been calibrated |
+| `schema_version` | integer | Version of the model-output schema                       |
+| `window_id`      | integer | ID of the input CSI window                               |
+| `ts_us`          | integer | Prediction timestamp                                     |
+| `model_version`  | string  | Version of the ML model                                  |
+| `activity`       | string  | Predicted activity                                       |
+| `activity_probs` | object  | Probability for each supported activity                  |
+| `fall_prob`      | float   | Estimated probability of a fall                          |
+| `confidence`     | float   | Confidence associated with the prediction                |
+| `calibrated`     | boolean | Indicates whether the probabilities have been calibrated |
 
 ### Supported Activities
 
@@ -479,6 +483,8 @@ The fall probability is:
 ```
 
 which represents the model's estimated fall probability for this window.
+
+---
 
 ### Callable Interface
 
@@ -543,35 +549,35 @@ Unlike the Model Output, which represents an ML prediction, an Event represents 
 
 ```json
 {
- "schema_version": 1,
- "event_id": "b3f1c2e0-0000-0000-0000-000000000000",
- "ts": "2026-09-19T10:15:00Z",
- "gateway_id": "gw1",
- "zone": "living_room",
- "type": "possible_fall",
- "status": "Possible Fall Detected",
- "confidence": 0.94,
- "level": "critical",
- "post_event_state": "limited_movement",
- "action": "alert"
+  "schema_version": 1,
+  "event_id": "b3f1c2e0-0000-0000-0000-000000000000",
+  "ts": "2026-09-19T10:15:00Z",
+  "gateway_id": "gw1",
+  "zone": "living_room",
+  "type": "possible_fall",
+  "status": "Possible Fall Detected",
+  "confidence": 0.94,
+  "level": "critical",
+  "post_event_state": "limited_movement",
+  "action": "alert"
 }
 ```
 
 ### Fields
 
-| Field | Type | Description |
+| Field              | Type               | Description                            |
 | ------------------ | ------------------ | -------------------------------------- |
-| `schema_version` | integer | Version of the event schema |
-| `event_id` | UUID/string | Unique event identifier |
-| `ts` | ISO 8601 timestamp | Event timestamp |
-| `gateway_id` | string | Gateway that generated the event |
-| `zone` | string | Physical zone where the event occurred |
-| `type` | string | Event type |
-| `status` | string | Human-readable event status |
-| `confidence` | float | Confidence associated with the event |
-| `level` | string | Event severity level |
-| `post_event_state` | string | Detected state after the event |
-| `action` | string | Action triggered by the event |
+| `schema_version`   | integer            | Version of the event schema            |
+| `event_id`         | UUID/string        | Unique event identifier                |
+| `ts`               | ISO 8601 timestamp | Event timestamp                        |
+| `gateway_id`       | string             | Gateway that generated the event       |
+| `zone`             | string             | Physical zone where the event occurred |
+| `type`             | string             | Event type                             |
+| `status`           | string             | Human-readable event status            |
+| `confidence`       | float              | Confidence associated with the event   |
+| `level`            | string             | Event severity level                   |
+| `post_event_state` | string             | Detected state after the event         |
+| `action`           | string             | Action triggered by the event          |
 
 ### Example Event Types
 
@@ -584,6 +590,8 @@ presence_lost
 ```
 
 The supported event types should be defined by the system requirements.
+
+---
 
 ### Event Generation Rules
 
@@ -603,50 +611,50 @@ The complete pipeline can be represented as:
 
 ```text
 ┌──────────────┐
-│ ESP32 │
+│    ESP32     │
 │ CSI Receiver │
 └──────┬───────┘
- │
- │ CSI Packet
- ▼
+       │
+       │ CSI Packet
+       ▼
 ┌──────────────┐
-│ Gateway │
-│ │
-│ Acquisition │
-│ Monitoring │
+│   Gateway    │
+│              │
+│ Acquisition  │
+│ Monitoring   │
 └──────┬───────┘
- │
- │ Raw CSI
- ▼
+       │
+       │ Raw CSI
+       ▼
 ┌──────────────┐
 │ Preprocessing │
-│ │
-│ Filtering │
+│              │
+│ Filtering    │
 │ Normalization│
-│ Windowing │
+│ Windowing    │
 └──────┬───────┘
- │
- │ Window
- ▼
+       │
+       │ Window
+       ▼
 ┌──────────────┐
-│ ML Model │
-│ │
-│ CNN / Model │
+│ ML Model     │
+│              │
+│ CNN / Model  │
 └──────┬───────┘
- │
- │ Model Output
- ▼
+       │
+       │ Model Output
+       ▼
 ┌──────────────┐
 │ Event Engine │
-│ │
-│ Rules + ML │
+│              │
+│ Rules + ML   │
 └──────┬───────┘
- │
- │ Event
- ▼
+       │
+       │ Event
+       ▼
 ┌──────────────┐
-│ Backend │
-│ / Dashboard │
+│ Backend      │
+│ / Dashboard  │
 └──────────────┘
 ```
 
@@ -658,17 +666,17 @@ Each stage is connected through identifiers and timestamps.
 
 ```text
 CSI Packet
- │
- │ node_id + timestamp
- ▼
+    │
+    │ node_id + timestamp
+    ▼
 Window
- │
- │ window_id
- ▼
+    │
+    │ window_id
+    ▼
 Model Output
- │
- │ prediction + confidence
- ▼
+    │
+    │ prediction + confidence
+    ▼
 Event
 ```
 
@@ -676,23 +684,23 @@ For example:
 
 ```text
 node_id = rx1
- │
- ▼
+       │
+       ▼
 window_id = 4021
- │
- ▼
+       │
+       ▼
 model_version = cnn-0.1
- │
- ▼
+       │
+       ▼
 activity = walk
- │
- ▼
+       │
+       ▼
 fall_prob = 0.04
- │
- ▼
+       │
+       ▼
 Event Engine
- │
- ▼
+       │
+       ▼
 possible_fall / alert
 ```
 
@@ -736,6 +744,8 @@ while preprocessing uses:
 
 This makes it possible to identify exactly which preprocessing pipeline and model produced a prediction.
 
+---
+
 ### Version Scope
 
 Each contract carries its own version, and they move independently:
@@ -758,34 +768,34 @@ The system should maintain traceability from the raw CSI data to the final event
 
 ```text
 ESP32 Packet
- │
- ├── node_id
- ├── seq
- └── ts_us
- │
- ▼
- Window
- │
- ├── window_id
- ├── node_id
- ├── ts_start_us
- └── ts_end_us
- │
- ▼
- Model Output
- │
- ├── window_id
- ├── model_version
- ├── activity
- └── fall_prob
- │
- ▼
- Event
- │
- ├── event_id
- ├── gateway_id
- ├── zone
- └── action
+     │
+     ├── node_id
+     ├── seq
+     └── ts_us
+          │
+          ▼
+      Window
+          │
+          ├── window_id
+          ├── node_id
+          ├── ts_start_us
+          └── ts_end_us
+                │
+                ▼
+          Model Output
+                │
+                ├── window_id
+                ├── model_version
+                ├── activity
+                └── fall_prob
+                      │
+                      ▼
+                    Event
+                      │
+                      ├── event_id
+                      ├── gateway_id
+                      ├── zone
+                      └── action
 ```
 
 This traceability is important for:
@@ -803,12 +813,12 @@ This traceability is important for:
 
 The system uses four primary data contracts:
 
-| Stage | Message | Direction | Main Purpose |
+| Stage | Message      | Direction                   | Main Purpose                 |
 | ----- | ------------ | --------------------------- | ---------------------------- |
-| 1 | CSI Packet | ESP32 → Gateway | Raw CSI acquisition |
-| 2 | Window | Preprocessing → Models | ML-ready CSI data |
-| 3 | Model Output | Models → Gateway/Backend | Activity and fall prediction |
-| 4 | Event | Gateway → Backend/Dashboard | System-level event and alert |
+| 1     | CSI Packet   | ESP32 → Gateway             | Raw CSI acquisition          |
+| 2     | Window       | Preprocessing → Models      | ML-ready CSI data            |
+| 3     | Model Output | Models → Gateway/Backend    | Activity and fall prediction |
+| 4     | Event        | Gateway → Backend/Dashboard | System-level event and alert |
 
 The contracts provide a structured interface between hardware acquisition, preprocessing, machine learning, event processing, and the backend/dashboard.
 
